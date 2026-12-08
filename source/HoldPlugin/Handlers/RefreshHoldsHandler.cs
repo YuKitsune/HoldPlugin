@@ -10,7 +10,7 @@ namespace HoldPlugin.Handlers;
 /// <summary>
 ///     Open the hold lists that have holds, and tell the open hold lists to show the holds again.
 /// </summary>
-public class RefreshHoldsHandler(HoldWindows holdWindows, WorkQueue workQueue, IErrorReporter errorReporter)
+public class RefreshHoldsHandler(HoldWindows holdWindows, WorkQueue workQueue, IErrorWindow errorWindow)
     : INotificationHandler<RefreshHoldsCommand>
 {
     public Task Handle(RefreshHoldsCommand notification, CancellationToken cancellationToken)
@@ -22,7 +22,7 @@ public class RefreshHoldsHandler(HoldWindows holdWindows, WorkQueue workQueue, I
         }
         catch (Exception ex)
         {
-            errorReporter.ReportError(ex);
+            errorWindow.Show(ex.Message);
         }
 
         workQueue.Enqueue(async _ =>
@@ -33,7 +33,7 @@ public class RefreshHoldsHandler(HoldWindows holdWindows, WorkQueue workQueue, I
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

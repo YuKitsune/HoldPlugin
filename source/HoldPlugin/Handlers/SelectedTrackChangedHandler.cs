@@ -11,7 +11,7 @@ public class SelectedTrackChangedHandler(
     HoldRepository holdRepository,
     HoldService holdService,
     WorkQueue workQueue,
-    IErrorReporter errorReporter)
+    IErrorWindow errorWindow)
     : INotificationHandler<SelectedTrackChangedNotification>
 {
     public Task Handle(SelectedTrackChangedNotification notification, CancellationToken cancellationToken)
@@ -30,7 +30,7 @@ public class SelectedTrackChangedHandler(
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

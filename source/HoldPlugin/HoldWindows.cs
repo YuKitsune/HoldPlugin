@@ -15,7 +15,7 @@ public class HoldWindows(
     HoldSlotRepository holdSlotRepository,
     WindowManager windowManager,
     IGuiInvoker guiInvoker,
-    IErrorReporter errorReporter,
+    IErrorWindow errorWindow,
     IPluginMessenger messenger,
     IMediator mediator)
 {
@@ -48,7 +48,7 @@ public class HoldWindows(
         };
         Broadcast(HoldMessages.SetupWindowOpened);
 
-        var viewModel = new HoldSetupViewModel(holdSlotRepository, guiInvoker, errorReporter, mediator);
+        var viewModel = new HoldSetupViewModel(holdSlotRepository, guiInvoker, errorWindow, mediator);
         return new HoldSetup(viewModel);
     }
 
@@ -62,7 +62,7 @@ public class HoldWindows(
         }
         catch (Exception ex)
         {
-            errorReporter.ReportError(ex, $"Cannot send the message {messageType}");
+            errorWindow.Show($"Cannot send the message {messageType}: {ex.Message}");
         }
     }
 
@@ -89,7 +89,7 @@ public class HoldWindows(
                     $"HOLD {holdPointName} WINDOW",
                     handle =>
                     {
-                        var viewModel = new HoldListViewModel(holdPointName, itemsToDisplay, holdRepository, holdSlotRepository, handle, guiInvoker, mediator, errorReporter);
+                        var viewModel = new HoldListViewModel(holdPointName, itemsToDisplay, holdRepository, holdSlotRepository, handle, guiInvoker, mediator, errorWindow);
                         return new HoldList(viewModel);
                     },
                     HoldListOptions);
@@ -107,7 +107,7 @@ public class HoldWindows(
                 "HOLD OTHER WINDOW",
                 handle =>
                 {
-                    var viewModel = new HoldListViewModel(string.Empty, otherHolds, holdRepository, holdSlotRepository, handle, guiInvoker, mediator, errorReporter);
+                    var viewModel = new HoldListViewModel(string.Empty, otherHolds, holdRepository, holdSlotRepository, handle, guiInvoker, mediator, errorWindow);
                     return new HoldList(viewModel);
                 },
                 HoldListOptions);

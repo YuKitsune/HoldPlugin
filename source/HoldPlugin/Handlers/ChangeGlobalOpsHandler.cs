@@ -7,7 +7,7 @@ using vatSysToolbox.Windows;
 
 namespace HoldPlugin.Handlers;
 
-public class ChangeGlobalOpsHandler(WorkQueue workQueue, IErrorReporter errorReporter) : IRequestHandler<ChangeGlobalOpsCommand>
+public class ChangeGlobalOpsHandler(WorkQueue workQueue, IErrorWindow errorWindow) : IRequestHandler<ChangeGlobalOpsCommand>
 {
     public Task Handle(ChangeGlobalOpsCommand request, CancellationToken cancellationToken)
     {
@@ -23,7 +23,7 @@ public class ChangeGlobalOpsHandler(WorkQueue workQueue, IErrorReporter errorRep
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

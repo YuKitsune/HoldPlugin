@@ -10,7 +10,7 @@ public class RadarTrackUpdatedHandler(
     HoldRepository holdRepository,
     HoldService holdService,
     WorkQueue workQueue,
-    IErrorReporter errorReporter)
+    IErrorWindow errorWindow)
     : INotificationHandler<RadarTrackUpdatedNotification>
 {
     public Task Handle(RadarTrackUpdatedNotification notification, CancellationToken cancellationToken)
@@ -38,7 +38,7 @@ public class RadarTrackUpdatedHandler(
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

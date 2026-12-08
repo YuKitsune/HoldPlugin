@@ -17,7 +17,7 @@ public enum HoldItemState
 public partial class HoldItemViewModel : ObservableObject
 {
     readonly IMediator _mediator;
-    readonly IErrorReporter _errorReporter;
+    readonly IErrorWindow _errorWindow;
 
     [ObservableProperty] bool _isDesignated = false;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(DisplayAircraftId))] string _aircraftId = "ACIDDDDD";
@@ -41,10 +41,10 @@ public partial class HoldItemViewModel : ObservableObject
         string globalOps,
         HoldItemState state,
         IMediator mediator,
-        IErrorReporter errorReporter)
+        IErrorWindow errorWindow)
     {
         _mediator = mediator;
-        _errorReporter = errorReporter;
+        _errorWindow = errorWindow;
         AircraftId = aircraftId;
         Level = level;
         ClearedFlightLevel = clearedFlightLevel;
@@ -55,10 +55,10 @@ public partial class HoldItemViewModel : ObservableObject
         State = state;
     }
 
-    public HoldItemViewModel(HoldItem item, IMediator mediator, IErrorReporter errorReporter)
+    public HoldItemViewModel(HoldItem item, IMediator mediator, IErrorWindow errorWindow)
     {
         _mediator = mediator;
-        _errorReporter = errorReporter;
+        _errorWindow = errorWindow;
         AircraftId = item.Callsign;
         IsDesignated = item.IsDesignated;
         Level = item.Level;
@@ -101,7 +101,7 @@ public partial class HoldItemViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            _errorReporter.ReportError(ex);
+            _errorWindow.Show(ex.Message);
         }
     }
 
@@ -114,7 +114,7 @@ public partial class HoldItemViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            _errorReporter.ReportError(ex);
+            _errorWindow.Show(ex.Message);
         }
     }
 
@@ -127,7 +127,7 @@ public partial class HoldItemViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            _errorReporter.ReportError(ex);
+            _errorWindow.Show(ex.Message);
         }
     }
 
@@ -140,7 +140,7 @@ public partial class HoldItemViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            _errorReporter.ReportError(ex);
+            _errorWindow.Show(ex.Message);
         }
     }
 
@@ -162,7 +162,7 @@ public partial class HoldItemViewModel : ObservableObject
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
 
             IsEditingGlobalOps = false;

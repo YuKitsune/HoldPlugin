@@ -11,7 +11,7 @@ namespace HoldPlugin.Handlers;
 ///     Initiate, adopt, or cancel holds based on the remarks and route state.
 ///     Tracks all holds regardless of jurisdiction.
 /// </summary>
-public class FDRPropertyChangedHandler(HoldService holdService, WorkQueue workQueue, IErrorReporter errorReporter)
+public class FDRPropertyChangedHandler(HoldService holdService, WorkQueue workQueue, IErrorWindow errorWindow)
     : INotificationHandler<FDRPropertyChangedNotification>
 {
     // Only process relevant property changes to avoid queue backlog
@@ -47,7 +47,7 @@ public class FDRPropertyChangedHandler(HoldService holdService, WorkQueue workQu
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

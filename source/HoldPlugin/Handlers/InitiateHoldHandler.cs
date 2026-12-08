@@ -16,7 +16,7 @@ public class InitiateHoldHandler(
     HoldRepository holdRepository,
     HoldService holdService,
     WorkQueue workQueue,
-    IErrorReporter errorReporter)
+    IErrorWindow errorWindow)
     : IRequestHandler<InitiateHoldCommand>
 {
     public Task Handle(InitiateHoldCommand request, CancellationToken cancellationToken)
@@ -47,7 +47,7 @@ public class InitiateHoldHandler(
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

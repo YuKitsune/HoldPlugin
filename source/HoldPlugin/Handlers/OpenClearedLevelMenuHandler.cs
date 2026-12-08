@@ -6,7 +6,7 @@ using vatSysToolbox;
 
 namespace HoldPlugin.Handlers;
 
-public class OpenClearedLevelMenuHandler(IErrorReporter errorReporter) : IRequestHandler<OpenClearedLevelMenuCommand>
+public class OpenClearedLevelMenuHandler(IErrorWindow errorWindow) : IRequestHandler<OpenClearedLevelMenuCommand>
 {
     public Task Handle(OpenClearedLevelMenuCommand request, CancellationToken cancellationToken)
     {
@@ -24,7 +24,7 @@ public class OpenClearedLevelMenuHandler(IErrorReporter errorReporter) : IReques
         }
         catch (Exception ex)
         {
-            errorReporter.ReportError(ex);
+            errorWindow.Show(ex.Message);
         }
 
         return Task.CompletedTask;

@@ -11,7 +11,7 @@ public class CancelHoldHandler(
     HoldRepository holdRepository,
     HoldService holdService,
     WorkQueue workQueue,
-    IErrorReporter errorReporter)
+    IErrorWindow errorWindow)
     : IRequestHandler<CancelHoldCommand>
 {
     public Task Handle(CancelHoldCommand request, CancellationToken cancellationToken)
@@ -31,7 +31,7 @@ public class CancelHoldHandler(
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

@@ -27,17 +27,17 @@ public static class HoldKeyPatches
 
     // The patches run on the GUI thread.
     static KeySettings _keySettings = null!;
-    static IErrorReporter _errorReporter = null!;
+    static IErrorWindow _errorWindow = null!;
     static IMediator _mediator = null!;
 
     // True while the user resets the keys to the defaults in the Keyboard Settings window.
     static bool _isResettingKeys;
 
     // Call this before HoldPatches.Apply, which applies all the patches in the assembly.
-    public static void Initialize(KeySettings keySettings, IErrorReporter errorReporter, IMediator mediator)
+    public static void Initialize(KeySettings keySettings, IErrorWindow errorWindow, IMediator mediator)
     {
         _keySettings = keySettings;
-        _errorReporter = errorReporter;
+        _errorWindow = errorWindow;
         _mediator = mediator;
     }
 
@@ -76,7 +76,7 @@ public static class HoldKeyPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }
@@ -98,7 +98,7 @@ public static class HoldKeyPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -138,7 +138,7 @@ public static class HoldKeyPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -227,7 +227,7 @@ public static class HoldKeyPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
 
@@ -272,7 +272,7 @@ public static class HoldKeyPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         };
     }

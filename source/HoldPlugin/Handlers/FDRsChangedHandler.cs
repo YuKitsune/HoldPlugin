@@ -10,7 +10,7 @@ public class FDRsChangedHandler(
     FdrSubscriptions fdrSubscriptions,
     HoldService holdService,
     WorkQueue workQueue,
-    IErrorReporter errorReporter)
+    IErrorWindow errorWindow)
     : INotificationHandler<FDRsChangedNotification>
 {
     public Task Handle(FDRsChangedNotification notification, CancellationToken cancellationToken)
@@ -31,7 +31,7 @@ public class FDRsChangedHandler(
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

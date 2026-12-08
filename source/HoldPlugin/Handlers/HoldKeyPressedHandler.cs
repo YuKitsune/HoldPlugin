@@ -16,7 +16,7 @@ public class HoldKeyPressedHandler(
     HoldRepository holdRepository,
     HoldService holdService,
     WorkQueue workQueue,
-    IErrorReporter errorReporter)
+    IErrorWindow errorWindow)
     : IRequestHandler<HoldKeyPressedCommand>
 {
     public Task Handle(HoldKeyPressedCommand request, CancellationToken cancellationToken)
@@ -49,7 +49,7 @@ public class HoldKeyPressedHandler(
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 
