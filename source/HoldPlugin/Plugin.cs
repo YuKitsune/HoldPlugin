@@ -7,9 +7,11 @@ using Microsoft.Extensions.DependencyInjection;
 using vatsys;
 using vatsys.Plugin;
 using vatSysToolbox;
+using vatSysToolbox.BackgroundWork;
 using vatSysToolbox.Extensions;
 using vatSysToolbox.MediatR;
 using vatSysToolbox.Messaging;
+using vatSysToolbox.Windows;
 
 namespace HoldPlugin;
 

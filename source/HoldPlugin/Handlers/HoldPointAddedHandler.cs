@@ -2,6 +2,7 @@ using HoldPlugin.Contracts;
 using HoldPlugin.ViewModels;
 using MediatR;
 using vatSysToolbox;
+using vatSysToolbox.BackgroundWork;
 using vatSysToolbox.Windows;
 
 namespace HoldPlugin.Handlers;
