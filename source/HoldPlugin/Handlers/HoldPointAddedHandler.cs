@@ -2,6 +2,7 @@ using HoldPlugin.Contracts;
 using HoldPlugin.ViewModels;
 using MediatR;
 using vatSysToolbox;
+using vatSysToolbox.BackgroundWork;
 using vatSysToolbox.Windows;
 
 namespace HoldPlugin.Handlers;
@@ -13,7 +14,7 @@ public class HoldPointAddedHandler(
     HoldWindows holdWindows,
     WindowManager windowManager,
     WorkQueue workQueue,
-    IErrorReporter errorReporter)
+    IErrorWindow errorWindow)
     : IRequestHandler<HoldPointAddedCommand>
 {
     public Task Handle(HoldPointAddedCommand request, CancellationToken cancellationToken)
@@ -42,7 +43,7 @@ public class HoldPointAddedHandler(
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

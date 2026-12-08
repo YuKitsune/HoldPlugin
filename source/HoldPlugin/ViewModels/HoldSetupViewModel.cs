@@ -12,7 +12,7 @@ public partial class HoldSetupViewModel : ObservableObject, IRecipient<HoldSlots
 {
     readonly HoldSlotRepository _holdSlotRepository;
     readonly IGuiInvoker _guiInvoker;
-    readonly IErrorReporter _errorReporter;
+    readonly IErrorWindow _errorWindow;
     readonly IMediator _mediator;
 
     [ObservableProperty] HoldButtonViewModel _button1;
@@ -20,19 +20,19 @@ public partial class HoldSetupViewModel : ObservableObject, IRecipient<HoldSlots
     [ObservableProperty] HoldButtonViewModel _button3;
     [ObservableProperty] HoldButtonViewModel _button4;
 
-    public HoldSetupViewModel(HoldSlotRepository holdSlotRepository, IGuiInvoker guiInvoker, IErrorReporter errorReporter, IMediator mediator)
+    public HoldSetupViewModel(HoldSlotRepository holdSlotRepository, IGuiInvoker guiInvoker, IErrorWindow errorWindow, IMediator mediator)
     {
         _holdSlotRepository = holdSlotRepository;
         _guiInvoker = guiInvoker;
-        _errorReporter = errorReporter;
+        _errorWindow = errorWindow;
         _mediator = mediator;
 
         var holds = _holdSlotRepository.GetSlots();
 
-        Button1 = new HoldButtonViewModel(0, holds[0].GetHoldPointName() ?? string.Empty, this, _errorReporter, _mediator);
-        Button2 = new HoldButtonViewModel(1, holds[1].GetHoldPointName() ?? string.Empty, this, _errorReporter, _mediator);
-        Button3 = new HoldButtonViewModel(2, holds[2].GetHoldPointName() ?? string.Empty, this, _errorReporter, _mediator);
-        Button4 = new HoldButtonViewModel(3, holds[3].GetHoldPointName() ?? string.Empty, this, _errorReporter, _mediator);
+        Button1 = new HoldButtonViewModel(0, holds[0].GetHoldPointName() ?? string.Empty, this, _errorWindow, _mediator);
+        Button2 = new HoldButtonViewModel(1, holds[1].GetHoldPointName() ?? string.Empty, this, _errorWindow, _mediator);
+        Button3 = new HoldButtonViewModel(2, holds[2].GetHoldPointName() ?? string.Empty, this, _errorWindow, _mediator);
+        Button4 = new HoldButtonViewModel(3, holds[3].GetHoldPointName() ?? string.Empty, this, _errorWindow, _mediator);
 
         WeakReferenceMessenger.Default.Register(this);
     }
@@ -73,18 +73,18 @@ public partial class HoldSetupViewModel : ObservableObject, IRecipient<HoldSlots
     {
         readonly int _index;
         readonly HoldSetupViewModel _parent;
-        readonly IErrorReporter _errorReporter;
+        readonly IErrorWindow _errorWindow;
         readonly IMediator _mediator;
 
         [ObservableProperty] string? _holdPointName;
         [ObservableProperty] bool _isEditing;
         [ObservableProperty] string _editValue = "";
 
-        public HoldButtonViewModel(int index, string pointName, HoldSetupViewModel parent, IErrorReporter errorReporter, IMediator mediator)
+        public HoldButtonViewModel(int index, string pointName, HoldSetupViewModel parent, IErrorWindow errorWindow, IMediator mediator)
         {
             _index = index;
             _parent = parent;
-            _errorReporter = errorReporter;
+            _errorWindow = errorWindow;
             _mediator = mediator;
             
             HoldPointName = pointName;
@@ -115,7 +115,7 @@ public partial class HoldSetupViewModel : ObservableObject, IRecipient<HoldSlots
             if (!string.IsNullOrWhiteSpace(trimmedValue) &&
                 _parent.IsHoldPointNameTaken(trimmedValue, _index))
             {
-                _errorReporter.ReportError(new Exception($"Hold Window for {trimmedValue} already exists"));
+                _errorWindow.Show($"Hold Window for {trimmedValue} already exists");
                 
                 IsEditing = false;
                 EditValue = "";
@@ -131,7 +131,7 @@ public partial class HoldSetupViewModel : ObservableObject, IRecipient<HoldSlots
                 }
                 catch (Exception ex)
                 {
-                    _errorReporter.ReportError(ex);
+                    _errorWindow.Show(ex.Message);
                 }
             }
 
@@ -149,7 +149,7 @@ public partial class HoldSetupViewModel : ObservableObject, IRecipient<HoldSlots
                 }
                 catch (Exception ex)
                 {
-                    _errorReporter.ReportError(ex);
+                    _errorWindow.Show(ex.Message);
                 }
             }
 

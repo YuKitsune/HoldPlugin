@@ -7,7 +7,7 @@ namespace HoldPlugin.Handlers;
 
 // The messenger receives the messages on a background thread. HoldWindows opens the window on the GUI thread.
 [PluginMessageHandler(HoldMessages.ToggleSetupWindow)]
-public class ToggleSetupWindowHandler(HoldWindows holdWindows, IErrorReporter errorReporter)
+public class ToggleSetupWindowHandler(HoldWindows holdWindows, IErrorWindow errorWindow)
     : INotificationHandler<ToggleSetupWindowNotification>
 {
     public Task Handle(ToggleSetupWindowNotification notification, CancellationToken cancellationToken)
@@ -18,7 +18,7 @@ public class ToggleSetupWindowHandler(HoldWindows holdWindows, IErrorReporter er
         }
         catch (Exception ex)
         {
-            errorReporter.ReportError(ex);
+            errorWindow.Show(ex.Message);
         }
 
         return Task.CompletedTask;

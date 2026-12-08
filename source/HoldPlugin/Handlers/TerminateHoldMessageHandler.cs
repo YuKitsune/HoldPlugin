@@ -7,7 +7,7 @@ namespace HoldPlugin.Handlers;
 
 // Other plugins send this message. CancelHoldHandler terminates the hold on the work queue.
 [PluginMessageHandler(HoldMessages.TerminateHold)]
-public class TerminateHoldMessageHandler(IMediator mediator, IErrorReporter errorReporter)
+public class TerminateHoldMessageHandler(IMediator mediator, IErrorWindow errorWindow)
     : INotificationHandler<TerminateHoldNotification>
 {
     public async Task Handle(TerminateHoldNotification notification, CancellationToken cancellationToken)
@@ -18,7 +18,7 @@ public class TerminateHoldMessageHandler(IMediator mediator, IErrorReporter erro
         }
         catch (Exception ex)
         {
-            errorReporter.ReportError(ex);
+            errorWindow.Show(ex.Message);
         }
     }
 }

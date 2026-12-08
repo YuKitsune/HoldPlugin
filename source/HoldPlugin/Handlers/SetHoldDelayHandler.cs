@@ -2,11 +2,12 @@ using HoldPlugin.Contracts;
 using MediatR;
 using vatsys;
 using vatSysToolbox;
+using vatSysToolbox.BackgroundWork;
 using vatSysToolbox.Windows;
 
 namespace HoldPlugin.Handlers;
 
-public class SetHoldDelayHandler(HoldService holdService, WorkQueue workQueue, IErrorReporter errorReporter)
+public class SetHoldDelayHandler(HoldService holdService, WorkQueue workQueue, IErrorWindow errorWindow)
     : IRequestHandler<SetHoldDelayCommand>
 {
     public Task Handle(SetHoldDelayCommand request, CancellationToken cancellationToken)
@@ -30,7 +31,7 @@ public class SetHoldDelayHandler(HoldService holdService, WorkQueue workQueue, I
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

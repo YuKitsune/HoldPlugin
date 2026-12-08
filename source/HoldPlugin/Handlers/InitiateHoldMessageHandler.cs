@@ -7,7 +7,7 @@ namespace HoldPlugin.Handlers;
 
 // Other plugins send this message. InitiateHoldHandler initiates the hold on the work queue.
 [PluginMessageHandler(HoldMessages.InitiateHold)]
-public class InitiateHoldMessageHandler(IMediator mediator, IErrorReporter errorReporter)
+public class InitiateHoldMessageHandler(IMediator mediator, IErrorWindow errorWindow)
     : INotificationHandler<InitiateHoldNotification>
 {
     public async Task Handle(InitiateHoldNotification notification, CancellationToken cancellationToken)
@@ -25,7 +25,7 @@ public class InitiateHoldMessageHandler(IMediator mediator, IErrorReporter error
         }
         catch (Exception ex)
         {
-            errorReporter.ReportError(ex);
+            errorWindow.Show(ex.Message);
         }
     }
 }

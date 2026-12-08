@@ -15,7 +15,7 @@ public partial class HoldListViewModel : ObservableObject, IRecipient<RefreshHol
     readonly IWindowHandle _windowHandle;
     readonly IGuiInvoker _guiInvoker;
     readonly IMediator _mediator;
-    readonly IErrorReporter _errorReporter;
+    readonly IErrorWindow _errorWindow;
     
     [ObservableProperty] string _holdPointName = "";
     [ObservableProperty] ObservableCollection<HoldItemViewModel> _items = [];
@@ -29,7 +29,7 @@ public partial class HoldListViewModel : ObservableObject, IRecipient<RefreshHol
         _guiInvoker = null!;
         _windowHandle = null!;
         _mediator = null!;
-        _errorReporter = null!;
+        _errorWindow = null!;
         
         Items =
         [
@@ -43,7 +43,7 @@ public partial class HoldListViewModel : ObservableObject, IRecipient<RefreshHol
                 "H/RIV",
                 HoldItemState.Jurisdiction,
                 _mediator,
-                _errorReporter)
+                _errorWindow)
             {
                 IsDesignated = true
             },
@@ -57,19 +57,19 @@ public partial class HoldListViewModel : ObservableObject, IRecipient<RefreshHol
                 "H/TAR",
                 HoldItemState.Handover,
                 _mediator,
-                _errorReporter)
+                _errorWindow)
         ];
     }
 #endif
 
-    public HoldListViewModel(string pointName, HoldItem[] items, HoldRepository holdRepository, HoldSlotRepository holdSlotRepository, IWindowHandle windowHandle, IGuiInvoker guiInvoker, IMediator mediator, IErrorReporter errorReporter)
+    public HoldListViewModel(string pointName, HoldItem[] items, HoldRepository holdRepository, HoldSlotRepository holdSlotRepository, IWindowHandle windowHandle, IGuiInvoker guiInvoker, IMediator mediator, IErrorWindow errorWindow)
     {
         _holdRepository = holdRepository;
         _holdSlotRepository = holdSlotRepository;
         _windowHandle = windowHandle;
         _guiInvoker = guiInvoker;
         _mediator = mediator;
-        _errorReporter = errorReporter;
+        _errorWindow = errorWindow;
 
         HoldPointName = pointName;
         UpdateItems(items);
@@ -118,7 +118,7 @@ public partial class HoldListViewModel : ObservableObject, IRecipient<RefreshHol
             }
             else
             {
-                Items.Add(new HoldItemViewModel(relevantHoldItem, _mediator, _errorReporter));
+                Items.Add(new HoldItemViewModel(relevantHoldItem, _mediator, _errorWindow));
             }
 
             callsigns.Remove(relevantHoldItem.Callsign);

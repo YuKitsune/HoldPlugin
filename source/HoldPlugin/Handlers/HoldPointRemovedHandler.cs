@@ -1,6 +1,7 @@
 using HoldPlugin.Contracts;
 using MediatR;
 using vatSysToolbox;
+using vatSysToolbox.BackgroundWork;
 using vatSysToolbox.Windows;
 
 namespace HoldPlugin.Handlers;
@@ -12,7 +13,7 @@ public class HoldPointRemovedHandler(
     HoldWindows holdWindows,
     WindowManager windowManager,
     WorkQueue workQueue,
-    IErrorReporter errorReporter)
+    IErrorWindow errorWindow)
     : IRequestHandler<HoldPointRemovedCommand>
 {
     public Task Handle(HoldPointRemovedCommand request, CancellationToken cancellationToken)
@@ -39,7 +40,7 @@ public class HoldPointRemovedHandler(
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

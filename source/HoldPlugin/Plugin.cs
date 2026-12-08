@@ -7,9 +7,11 @@ using Microsoft.Extensions.DependencyInjection;
 using vatsys;
 using vatsys.Plugin;
 using vatSysToolbox;
+using vatSysToolbox.BackgroundWork;
 using vatSysToolbox.Extensions;
 using vatSysToolbox.MediatR;
 using vatSysToolbox.Messaging;
+using vatSysToolbox.Windows;
 
 namespace HoldPlugin;
 
@@ -40,7 +42,7 @@ public class Plugin : IPlugin
     {
         var serviceProvider = new ServiceCollection()
             .AddLogging()
-            .AddErrorReporter(Name)
+            .AddErrorWindow(Name)
             .AddWindowManager()
             .AddWorkQueue()
             .AddPluginMessenger(MailboxName)
@@ -56,9 +58,9 @@ public class Plugin : IPlugin
         _mediator = serviceProvider.GetRequiredService<IMediator>();
         _holdWindows = serviceProvider.GetRequiredService<HoldWindows>();
 
-        var errorReporter = serviceProvider.GetRequiredService<IErrorReporter>();
-        HoldKeyPatches.Initialize(serviceProvider.GetRequiredService<KeySettings>(), errorReporter, _mediator);
-        HoldPatches.Apply(Name, serviceProvider.GetRequiredService<HoldRepository>(), errorReporter, _mediator);
+        var errorWindow = serviceProvider.GetRequiredService<IErrorWindow>();
+        HoldKeyPatches.Initialize(serviceProvider.GetRequiredService<KeySettings>(), errorWindow, _mediator);
+        HoldPatches.Apply(Name, serviceProvider.GetRequiredService<HoldRepository>(), errorWindow, _mediator);
 
         MMI.SelectedTrackChanged += (_, _) => _ = _mediator.Publish(new SelectedTrackChangedNotification());
         FDP2.FDRsChanged += (_, _) => _ = _mediator.Publish(new FDRsChangedNotification());

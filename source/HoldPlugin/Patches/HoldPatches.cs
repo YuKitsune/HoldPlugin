@@ -17,13 +17,13 @@ public static class HoldPatches
 {
     // The patches run on vatSys threads. The hold repository is thread-safe.
     static HoldRepository _holds = null!;
-    static IErrorReporter _errorReporter = null!;
+    static IErrorWindow _errorWindow = null!;
     static IMediator _mediator = null!;
 
-    public static void Apply(string harmonyId, HoldRepository holdRepository, IErrorReporter errorReporter, IMediator mediator)
+    public static void Apply(string harmonyId, HoldRepository holdRepository, IErrorWindow errorWindow, IMediator mediator)
     {
         _holds = holdRepository;
-        _errorReporter = errorReporter;
+        _errorWindow = errorWindow;
         _mediator = mediator;
 
         var harmony = new Harmony(harmonyId);
@@ -147,7 +147,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -178,7 +178,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -220,7 +220,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }
@@ -327,7 +327,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }
@@ -371,7 +371,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }
@@ -440,7 +440,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -503,7 +503,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -583,7 +583,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
 
             return route;
@@ -625,7 +625,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
 
@@ -725,7 +725,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -783,7 +783,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
 
@@ -831,7 +831,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }
@@ -940,7 +940,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -971,7 +971,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }
