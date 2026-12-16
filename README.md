@@ -21,8 +21,24 @@
 
 Ensure you have [vatSys](https://virtualairtrafficsystem.com/) version 1.4.20 or later installed, and .NET Framework 4.7.2 or later.
 
-1. Download the [latest release from GitHub](https://github.com/YuKitsune/HoldPlugin/releases)
-2. Extract `HoldPlugin.dll` into your vatSys plugins directory:
+Each release contains the Hold Plugin as an extension and as a plugin. Install only one of them. If you install both, vatSys runs the Hold Plugin two times.
+
+### As an extension
+
+The [vatSys Extension Host](https://github.com/YuKitsune/vatSysToolbox/tree/main/source/VatSysExtensionHost) loads the extension. It can update the extension while vatSys runs.
+
+1. Install the vatSys Extension Host.
+2. Download `dev.eoinmotherway.hold-<version>.vsext` from the [latest release on GitHub](https://github.com/YuKitsune/HoldPlugin/releases).
+3. Put the file into your vatSys plugins directory:
+   ```
+   Documents\vatSys Files\Profiles\<Profile Name>\Plugins
+   ```
+4. Open vatSys and confirm `Hold Setup` appears under the `Tools` menu
+
+### As a plugin
+
+1. Download `HoldPlugin.<version>.zip` from the [latest release on GitHub](https://github.com/YuKitsune/HoldPlugin/releases).
+2. Extract the files into your vatSys plugins directory:
    ```
    Documents\vatSys Files\Profiles\<Profile Name>\Plugins\HoldPlugin
    ```

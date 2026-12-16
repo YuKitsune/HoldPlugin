@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dev.eoinmotherway.hold",
+  "name": "Hold Plugin",
+  "version": "0.0.0",
+  "description": "A Eurocat-style hold list, and delay functionality.",
+  "developer": "Eoin Motherway",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://github.com/YuKitsune/HoldPlugin"
+  },
+  "entryAssembly": "HoldPlugin.dll"
+}

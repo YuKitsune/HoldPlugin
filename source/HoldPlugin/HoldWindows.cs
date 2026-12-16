@@ -1,9 +1,9 @@
 using HoldPlugin.Controls;
 using HoldPlugin.ViewModels;
 using MediatR;
-using vatSysToolbox;
-using vatSysToolbox.Messaging;
-using vatSysToolbox.Windows;
+using VatSysExtensions.Core;
+using VatSysExtensions.Messaging;
+using VatSysExtensions.Windows;
 
 namespace HoldPlugin;
 

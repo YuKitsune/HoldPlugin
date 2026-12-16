@@ -1,8 +1,8 @@
 using HoldPlugin.Contracts;
 using MediatR;
-using vatSysToolbox;
-using vatSysToolbox.BackgroundWork;
-using vatSysToolbox.Windows;
+using VatSysExtensions.Core;
+using VatSysExtensions.Core.BackgroundWork;
+using VatSysExtensions.Windows;
 
 namespace HoldPlugin.Handlers;
 

@@ -5,7 +5,7 @@ using HarmonyLib;
 using HoldPlugin.Contracts;
 using MediatR;
 using vatsys;
-using vatSysToolbox;
+using VatSysExtensions.Core;
 
 namespace HoldPlugin.Patches;
 
@@ -20,7 +20,8 @@ public static class HoldPatches
     static IErrorWindow _errorWindow = null!;
     static IMediator _mediator = null!;
 
-    public static void Apply(string harmonyId, HoldRepository holdRepository, IErrorWindow errorWindow, IMediator mediator)
+    // Applies all the patches in the assembly. To remove them, call UnpatchAll on the result with its ID.
+    public static Harmony Apply(string harmonyId, HoldRepository holdRepository, IErrorWindow errorWindow, IMediator mediator)
     {
         _holds = holdRepository;
         _errorWindow = errorWindow;
@@ -28,6 +29,7 @@ public static class HoldPatches
 
         var harmony = new Harmony(harmonyId);
         harmony.PatchAll(typeof(HoldPatches).Assembly);
+        return harmony;
     }
 
     static bool TryGetHoldPointIndex(FDP2.FDR? fdr, out HoldItem hold, out int holdPointIndex)

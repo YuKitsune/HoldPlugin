@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HoldPlugin.Contracts;
 using MediatR;
-using vatSysToolbox;
+using VatSysExtensions.Core;
 
 namespace HoldPlugin.ViewModels;
 

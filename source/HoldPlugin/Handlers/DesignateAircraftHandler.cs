@@ -1,7 +1,7 @@
 using HoldPlugin.Contracts;
 using MediatR;
 using vatsys;
-using vatSysToolbox;
+using VatSysExtensions.Core;
 
 namespace HoldPlugin.Handlers;
 

@@ -3,7 +3,7 @@ using System.Windows.Data;
 using System.Windows.Media;
 using HoldPlugin.ViewModels;
 using vatsys;
-using vatSysToolbox;
+using VatSysExtensions;
 
 namespace HoldPlugin.Converters;
 
