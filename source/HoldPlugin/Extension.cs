@@ -82,6 +82,9 @@ public class Extension : IExtension
 
         AddMenuItem();
 
+        // Continue the holds and the delays that are already in the remarks (for example, after a reload)
+        _ = _mediator.Publish(new ResumeHoldsNotification());
+
         // Connect the handlers that have the PluginMessageHandler attribute to the messages from other plugins.
         // Add all the handlers before you start the messenger.
         var messenger = serviceProvider.GetRequiredService<IPluginMessenger>();
