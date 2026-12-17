@@ -28,7 +28,7 @@ Each release contains the Hold Plugin as an extension and as a plugin. Install o
 The [vatSys Extension Host](https://github.com/YuKitsune/vatSysToolbox/tree/main/source/VatSysExtensionHost) loads the extension. It can update the extension while vatSys runs.
 
 1. Install the vatSys Extension Host.
-2. Download `dev.eoinmotherway.hold-<version>.vsext` from the [latest release on GitHub](https://github.com/YuKitsune/HoldPlugin/releases).
+2. Download `HoldExtension.<version>.vsext` from the [latest release on GitHub](https://github.com/YuKitsune/HoldPlugin/releases).
 3. Put the file into your vatSys plugins directory:
    ```
    Documents\vatSys Files\Profiles\<Profile Name>\Plugins

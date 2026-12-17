@@ -155,7 +155,7 @@ class Build : FalloutBuild
             PackageOutputDirectory.CreateOrCleanDirectory();
 
             // The extension
-            ExtensionBuildTasks.Pack(ExtensionBuildOutputDirectory, PackageOutputDirectory, GetSemanticVersion());
+            ExtensionBuildTasks.Pack(ExtensionBuildOutputDirectory, PackageOutputDirectory, "HoldExtension", GetSemanticVersion());
 
             // The plugin
             var unblockDllsScript = RootDirectory / "unblock-dlls.bat";
@@ -291,10 +291,10 @@ class Build : FalloutBuild
             assembly.DeleteFile();
     }
 
-    // The parameter, or a vatSys that the build downloaded before or downloads now. Thus, you do not need vatSys to
-    // build the extension (for example, in GitHub Actions).
+    // The parameter, or the vatSys that is installed, or a vatSys that the build downloaded before or downloads now. So
+    // you do not need vatSys to build the extension (for example, in GitHub Actions).
     async Task<AbsolutePath> GetVatSysExePath() =>
-        VatSysExePath ?? await VatSysBuildTasks.FindOrDownloadVatSys(TemporaryDirectory / "vatsys-setup");
+        VatSysExePath ?? await VatSysBuildTasks.FindOrDownloadVatSys();
 
     // The file version cannot have a pre-release label or build metadata.
     string GetMajorMinorPatch()
