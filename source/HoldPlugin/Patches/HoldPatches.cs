@@ -5,7 +5,7 @@ using HarmonyLib;
 using HoldPlugin.Contracts;
 using MediatR;
 using vatsys;
-using vatSysToolbox;
+using VatSysExtensions.Core;
 
 namespace HoldPlugin.Patches;
 
@@ -17,17 +17,19 @@ public static class HoldPatches
 {
     // The patches run on vatSys threads. The hold repository is thread-safe.
     static HoldRepository _holds = null!;
-    static IErrorReporter _errorReporter = null!;
+    static IErrorWindow _errorWindow = null!;
     static IMediator _mediator = null!;
 
-    public static void Apply(string harmonyId, HoldRepository holdRepository, IErrorReporter errorReporter, IMediator mediator)
+    // Applies all the patches in the assembly. To remove them, call UnpatchAll on the result with its ID.
+    public static Harmony Apply(string harmonyId, HoldRepository holdRepository, IErrorWindow errorWindow, IMediator mediator)
     {
         _holds = holdRepository;
-        _errorReporter = errorReporter;
+        _errorWindow = errorWindow;
         _mediator = mediator;
 
         var harmony = new Harmony(harmonyId);
         harmony.PatchAll(typeof(HoldPatches).Assembly);
+        return harmony;
     }
 
     static bool TryGetHoldPointIndex(FDP2.FDR? fdr, out HoldItem hold, out int holdPointIndex)
@@ -147,7 +149,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -178,7 +180,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -220,7 +222,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }
@@ -327,7 +329,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }
@@ -371,7 +373,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }
@@ -440,7 +442,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -503,7 +505,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -583,7 +585,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
 
             return route;
@@ -625,7 +627,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
 
@@ -725,7 +727,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -783,7 +785,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
 
@@ -831,7 +833,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }
@@ -940,7 +942,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
             }
         }
     }
@@ -971,7 +973,7 @@ public static class HoldPatches
             }
             catch (Exception ex)
             {
-                _errorReporter.ReportError(ex);
+                _errorWindow.Show(ex.Message);
                 return true;
             }
         }

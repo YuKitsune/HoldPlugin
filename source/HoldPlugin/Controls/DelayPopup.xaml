@@ -3,9 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:toolbox="clr-namespace:vatSysToolbox;assembly=vatSysToolbox"
+             xmlns:extensions="clr-namespace:VatSysExtensions;assembly=VatSysExtensions.Wpf"
              xmlns:viewModels="clr-namespace:HoldPlugin.ViewModels"
-             Background="{toolbox:VatSysColour WindowBackground}"
+             Background="{extensions:VatSysColour WindowBackground}"
              d:DataContext="{d:DesignInstance Type=viewModels:DelayPopupViewModel}"
              mc:Ignorable="d"
              Height="64"
@@ -13,7 +13,7 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/vatSysToolbox;component/Styles.xaml" />
+                <ResourceDictionary Source="/VatSysExtensions.Wpf;component/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
             
             <Style TargetType="Button" BasedOn="{StaticResource ButtonBaseStyle}">
@@ -25,7 +25,7 @@
             
         </ResourceDictionary>
     </UserControl.Resources>
-    <Border BorderThickness="2" BorderBrush="{toolbox:VatSysColour GenericText}">
+    <Border BorderThickness="2" BorderBrush="{extensions:VatSysColour GenericText}">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>

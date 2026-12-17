@@ -1,11 +1,11 @@
 using HoldPlugin.Contracts;
 using MediatR;
 using vatsys;
-using vatSysToolbox;
+using VatSysExtensions.Core;
 
 namespace HoldPlugin.Handlers;
 
-public class DesignateAircraftHandler(IErrorReporter errorReporter) : IRequestHandler<DesignateAircraftCommand>
+public class DesignateAircraftHandler(IErrorWindow errorWindow) : IRequestHandler<DesignateAircraftCommand>
 {
     public Task Handle(DesignateAircraftCommand request, CancellationToken cancellationToken)
     {
@@ -23,7 +23,7 @@ public class DesignateAircraftHandler(IErrorReporter errorReporter) : IRequestHa
         }
         catch (Exception ex)
         {
-            errorReporter.ReportError(ex);
+            errorWindow.Show(ex.Message);
         }
 
         return Task.CompletedTask;

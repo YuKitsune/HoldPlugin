@@ -1,8 +1,9 @@
 using HoldPlugin.Contracts;
 using MediatR;
 using vatsys;
-using vatSysToolbox;
-using vatSysToolbox.Windows;
+using VatSysExtensions.Core;
+using VatSysExtensions.Core.BackgroundWork;
+using VatSysExtensions.Windows;
 
 namespace HoldPlugin.Handlers;
 
@@ -10,7 +11,7 @@ public class CancelHoldHandler(
     HoldRepository holdRepository,
     HoldService holdService,
     WorkQueue workQueue,
-    IErrorReporter errorReporter)
+    IErrorWindow errorWindow)
     : IRequestHandler<CancelHoldCommand>
 {
     public Task Handle(CancelHoldCommand request, CancellationToken cancellationToken)
@@ -30,7 +31,7 @@ public class CancelHoldHandler(
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

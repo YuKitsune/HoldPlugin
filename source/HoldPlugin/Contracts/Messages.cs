@@ -31,6 +31,10 @@ public record InitiateHoldNotification(string Callsign, string WaypointName, Dat
 // Other plugins send this message to the mailbox of the plugin. See HoldMessages.TerminateHold.
 public record TerminateHoldNotification(string Callsign) : INotification;
 
+// The extension started. The holds and the delays are in the remarks of the flight plans that are already there (for
+// example, after a reload of the extension).
+public record ResumeHoldsNotification : INotification;
+
 // The vatSys events.
 public record RadarTrackUpdatedNotification(RDP.RadarTrack RadarTrack) : INotification;
 public record SelectedTrackChangedNotification : INotification;

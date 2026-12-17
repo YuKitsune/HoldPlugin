@@ -1,12 +1,13 @@
 using HoldPlugin.Contracts;
 using MediatR;
 using vatsys;
-using vatSysToolbox;
-using vatSysToolbox.Windows;
+using VatSysExtensions.Core;
+using VatSysExtensions.Core.BackgroundWork;
+using VatSysExtensions.Windows;
 
 namespace HoldPlugin.Handlers;
 
-public class ChangeGlobalOpsHandler(WorkQueue workQueue, IErrorReporter errorReporter) : IRequestHandler<ChangeGlobalOpsCommand>
+public class ChangeGlobalOpsHandler(WorkQueue workQueue, IErrorWindow errorWindow) : IRequestHandler<ChangeGlobalOpsCommand>
 {
     public Task Handle(ChangeGlobalOpsCommand request, CancellationToken cancellationToken)
     {
@@ -22,7 +23,7 @@ public class ChangeGlobalOpsHandler(WorkQueue workQueue, IErrorReporter errorRep
             }
             catch (Exception ex)
             {
-                errorReporter.ReportError(ex);
+                errorWindow.Show(ex.Message);
             }
         });
 

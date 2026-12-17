@@ -3,7 +3,7 @@ using HoldPlugin.Contracts;
 using HoldPlugin.ViewModels;
 using MediatR;
 using vatsys;
-using vatSysToolbox.Windows;
+using VatSysExtensions.Windows;
 
 namespace HoldPlugin;
 

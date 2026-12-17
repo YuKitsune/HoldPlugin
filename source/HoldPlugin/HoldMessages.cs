@@ -2,7 +2,7 @@ namespace HoldPlugin;
 
 /// <summary>
 /// The messages that other plugins (for example, the buttons of the Eurocat Menus plugin) use to control the Hold plugin.
-/// Send these messages to the mailbox <see cref="Plugin.MailboxName"/>. The plugin ignores the payload, unless
+/// Send these messages to the mailbox <see cref="Extension.MailboxName"/>. The plugin ignores the payload, unless
 /// the description of the message gives a payload.
 /// </summary>
 public static class HoldMessages

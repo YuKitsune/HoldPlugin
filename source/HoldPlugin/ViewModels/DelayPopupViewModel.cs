@@ -2,12 +2,12 @@
 using CommunityToolkit.Mvvm.Input;
 using HoldPlugin.Contracts;
 using MediatR;
-using vatSysToolbox;
-using vatSysToolbox.Windows;
+using VatSysExtensions.Core;
+using VatSysExtensions.Windows;
 
 namespace HoldPlugin.ViewModels;
 
-public partial class DelayPopupViewModel(string callsign, string waypointName, TimeSpan? delay, IWindowHandle windowHandle, IMediator mediator, IErrorReporter errorReporter) : ObservableObject
+public partial class DelayPopupViewModel(string callsign, string waypointName, TimeSpan? delay, IWindowHandle windowHandle, IMediator mediator, IErrorWindow errorWindow) : ObservableObject
 {
     [ObservableProperty] string _waypointName = waypointName;
     [ObservableProperty] string _delayDuration = FormatDuration(delay);
@@ -31,7 +31,7 @@ public partial class DelayPopupViewModel(string callsign, string waypointName, T
         }
         catch (Exception ex)
         {
-            errorReporter.ReportError(ex);
+            errorWindow.Show(ex.Message);
         }
     }
 
