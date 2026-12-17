@@ -48,9 +48,6 @@ class Build : FalloutBuild
     [Parameter("The name of the vatSys profile to install the extension to. If empty, the extension is installed for all the profiles (usually in Program Files).")]
     readonly string ProfileName;
 
-    [Parameter("Install the plugin build, in place of the extension build")]
-    readonly bool InstallAsPlugin;
-
     [Parameter("Path to vatSys.exe. If empty, the build downloads vatSys.")]
     readonly AbsolutePath VatSysExePath;
 
@@ -116,18 +113,19 @@ class Build : FalloutBuild
             ExtensionBuildTasks.Uninstall(ReleaseExtensionName, ProfileName);
         });
 
-    // Installs the extension, or the plugin. Do not install both, because vatSys would run the extension two times.
-    Target Install => _ => _
+    Target InstallExtension => _ => _
         .DependsOn(Repack)
         .DependsOn(Uninstall)
         .Executes(() =>
         {
-            if (!InstallAsPlugin)
-            {
-                ExtensionBuildTasks.Install(ExtensionBuildOutputDirectory, ExtensionDirectoryName, ProfileName);
-                return;
-            }
+            ExtensionBuildTasks.Install(ExtensionBuildOutputDirectory, ExtensionDirectoryName, ProfileName);
+        });
 
+    Target InstallPlugin => _ => _
+        .DependsOn(Repack)
+        .DependsOn(Uninstall)
+        .Executes(() =>
+        {
             var pluginDirectory = ExtensionBuildTasks.GetPluginsDirectory(ProfileName) / ExtensionDirectoryName;
             try
             {
