@@ -145,7 +145,7 @@ The remarks can have more than one delay, but only one hold. When you initiate a
 
 ## Messages from other plugins
 
-Other plugins can send messages to the mailbox `dev.eoinmotherway.hold` to control the Hold plugin. The payload of each message is a JSON object.
+Other plugins can send messages and requests to the mailbox `dev.eoinmotherway.hold` to control the Hold plugin. The payload of each message is a JSON object.
 
 ### Initiate a hold
 
@@ -178,3 +178,27 @@ Message: `dev.eoinmotherway.hold.terminate-hold`
 - `Callsign`: The callsign of the aircraft.
 
 If the aircraft does not hold, the plugin does nothing.
+
+### Get the hold of an aircraft
+
+Request: `dev.eoinmotherway.hold.get-hold`
+
+```json
+{
+  "Callsign": "QFA1"
+}
+```
+
+Reply:
+
+```json
+{
+  "WaypointName": "TARAL",
+  "ExitTime": "2026-11-24T12:45:00Z"
+}
+```
+
+- `WaypointName`: The name of the hold waypoint in the flight plan route.
+- `ExitTime`: The UTC exit time of the hold.
+
+If the aircraft does not hold, both properties are `null`.

@@ -31,6 +31,12 @@ public record InitiateHoldNotification(string Callsign, string WaypointName, Dat
 // Other plugins send this message to the mailbox of the plugin. See HoldMessages.TerminateHold.
 public record TerminateHoldNotification(string Callsign) : INotification;
 
+// Other plugins send this request to the mailbox of the plugin. See HoldMessages.GetHold.
+public record GetHoldRequest(string Callsign) : IRequest<GetHoldResponse>;
+
+// The reply to GetHoldRequest. Both properties are null if the aircraft does not hold. ExitTime is UTC.
+public record GetHoldResponse(string? WaypointName, DateTime? ExitTime);
+
 // The extension started. The holds and the delays are in the remarks of the flight plans that are already there (for
 // example, after a reload of the extension).
 public record ResumeHoldsNotification : INotification;
