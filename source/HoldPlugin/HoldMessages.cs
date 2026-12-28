@@ -35,6 +35,20 @@ public static class HoldMessages
     public const string TerminateHold = "dev.eoinmotherway.hold.terminate-hold";
 
     /// <summary>
+    /// A request for the hold of an aircraft. The payload is a JSON object with this property:
+    /// <list type="bullet">
+    /// <item><c>Callsign</c>: The callsign of the aircraft.</item>
+    /// </list>
+    /// The reply is a JSON object with these properties:
+    /// <list type="bullet">
+    /// <item><c>WaypointName</c>: The name of the hold waypoint in the flight plan route, or <c>null</c> if the
+    /// aircraft does not hold.</item>
+    /// <item><c>ExitTime</c>: The UTC exit time of the hold, or <c>null</c> if the aircraft does not hold.</item>
+    /// </list>
+    /// </summary>
+    public const string GetHold = "dev.eoinmotherway.hold.get-hold";
+
+    /// <summary>
     /// The plugin sends this message to all plugins when the Hold Setup window opens. The payload is an empty JSON
     /// object.
     /// </summary>
